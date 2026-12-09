@@ -18,10 +18,10 @@ Versions below are for the latest release:
 
 | Dependency | Version | Required |
 |---|---|:---:|
-| Minecraft | 26.3 | Yes |
-| [Fabric Loader](https://fabricmc.net/use/installer/) | 0.19.5 + | Yes |
-| [Cloth Config API](https://modrinth.com/mod/cloth-config/versions) | 26.3.158 + | Yes |
-| [Mod Menu](https://modrinth.com/mod/modmenu/versions) | 21.0.0-beta.1 + | No |
+| Minecraft | 26.4 | Yes |
+| [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 + | Yes |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config/versions) | 26.4.162 + | Yes |
+| [Mod Menu](https://modrinth.com/mod/modmenu/versions) | 22.0.0-rc.1 + | No |
 
 ## Installation
 
@@ -36,7 +36,7 @@ Versions below are for the latest release:
 Requirements:
 
 - Java 25
-- Gradle 9.6.0
+- Gradle 9.8.2
 
 The wrapper is already included, so you just have to build it.
 

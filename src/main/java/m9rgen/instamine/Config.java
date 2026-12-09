@@ -12,7 +12,6 @@ import java.util.List;
 public final class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-    // JSON file structure:
     public static final class Data {
         public List<String> blocks = List.of("deepslate", "end stone", "cobblestone", "cobbled deepslate");
         public float hardness = 1.5f;

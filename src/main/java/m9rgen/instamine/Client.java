@@ -30,7 +30,6 @@ public class Client implements ModMenuApi {
                 .setSaveConsumer(value -> Config.enabled = value)
                 .build();
 
-            // Everything except the master switch is greyed out while it's off.
             Requirement requirement = Requirement.isTrue(enabled);
             category.addEntry(enabled);
 
