@@ -25,13 +25,13 @@ Versions below are for the latest release:
 
 ## Installation
 
-### Method #1: Download release
+### Method #1: Download Release
 
 1. Download the latest version from [Modrinth](https://modrinth.com/mod/instamine) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/instamine).
 2. Make sure you have all the required [dependencies](#dependencies).
 3. Place all the `.jar` files in your `mods` directory.
 
-### Method #2: Build from source
+### Method #2: Build From Source
 
 Requirements:
 
@@ -52,7 +52,30 @@ The built `.jar` should be located under `build/libs` with the corresponding ver
 
 ## How It Works
 
-Instamine doesn't edit the blocks themselves. It hooks into the game's mining progress calculation. For a selected block, the formula is the same as vanilla's, except it divides by the configured hardness instead of the block's own.
+Instamine doesn't edit the blocks themselves. It hooks into the game's mining progress calculation, which decides how much of a block you break in a single tick:
+
+```math
+\text{progress per tick} = \frac{\text{mining speed}}{\text{hardness} \times k}
+\qquad
+k = \begin{cases}
+30 & \text{if your tool can harvest the block} \\
+100 & \text{otherwise}
+\end{cases}
+```
+
+A block is instamined when this value reaches 1 or more in a single tick. For selected blocks, Instamine keeps the vanilla formula but divides by the configured hardness instead of the block's own.
+
+For example, take deepslate, mined while standing on land with a netherite pickaxe, with Efficiency V & Haste II:
+
+```math
+\text{mining speed} = (\underbrace{9}_{\text{netherite}} + \underbrace{26}_{\text{Efficiency V}}) \times \underbrace{1.4}_{\text{Haste II}} = 49
+```
+
+```math
+\underbrace{\frac{49}{3.0 \times 30} \approx 0.54}_{\text{vanilla}}
+\qquad
+\underbrace{\frac{49}{1.5 \times 30} \approx 1.09}_{\text{Instamine}}
+```
 
 Tool speed, enchantments and effects like Efficiency and Haste still apply as usual. The right tool is still needed for drops, and mining with the wrong tool is still slower. Only mining speed changes. Blast resistance and drops are untouched.
 
