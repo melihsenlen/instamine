@@ -54,28 +54,38 @@ The built `.jar` should be located under `build/libs` with the corresponding ver
 
 Instamine doesn't edit the blocks themselves. It hooks into the game's mining progress calculation, which decides how much of a block you break in a single tick:
 
+<br>
+
 ```math
-\text{progress per tick} = \frac{\text{mining speed}}{\text{hardness} \times k}
+\textsf{progress per tick} = \frac{\textsf{mining speed}}{\textsf{hardness} \times \mathsf{k}},
 \qquad
-k = \begin{cases}
-30 & \text{if your tool can harvest the block} \\
-100 & \text{otherwise}
+\mathsf{k} = \begin{cases}
+\mathsf{30} & \textsf{if your tool can harvest the block} \cr
+\mathsf{100} & \textsf{otherwise}
 \end{cases}
 ```
 
+<br>
+
 A block is instamined when this value reaches 1 or more in a single tick. For selected blocks, Instamine keeps the vanilla formula but divides by the configured hardness instead of the block's own.
 
-For example, take deepslate, mined while standing on land with a netherite pickaxe, with Efficiency V & Haste II:
+For example, take deepslate, mined while standing on land with a netherite pickaxe, Efficiency V and Haste II:
+
+<br>
 
 ```math
-\text{mining speed} = (\underbrace{9}_{\text{netherite}} + \underbrace{26}_{\text{Efficiency V}}) \times \underbrace{1.4}_{\text{Haste II}} = 49
+\textsf{mining speed} = (\underbrace{\mathsf{9}}_{\textsf{netherite}} + \underbrace{\mathsf{26}}_{\textsf{Efficiency V}}) \times \underbrace{\mathsf{1.4}}_{\textsf{Haste II}} = \mathsf{49}
 ```
 
+<br>
+
 ```math
-\underbrace{\frac{49}{3.0 \times 30} \approx 0.54}_{\text{vanilla}}
+\underbrace{\frac{\mathsf{49}}{\mathsf{3.0 \times 30}} \approx \mathsf{0.54}}_{\textsf{vanilla}}
 \qquad
-\underbrace{\frac{49}{1.5 \times 30} \approx 1.09}_{\text{Instamine}}
+\underbrace{\frac{\mathsf{49}}{\mathsf{1.5 \times 30}} \approx \mathsf{1.09}}_{\textsf{Instamine}}
 ```
+
+<br>
 
 Tool speed, enchantments and effects like Efficiency and Haste still apply as usual. The right tool is still needed for drops, and mining with the wrong tool is still slower. Only mining speed changes. Blast resistance and drops are untouched.
 
