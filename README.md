@@ -14,24 +14,24 @@ Instamine fixes that by reducing the hardness of **selected blocks** to match th
 - Dedicated toggles for ores, logs and planks, plus a master on/off switch
 
 ## Dependencies
-Versions below are for the latest release:
+Versions below are for the latest release of the game:
 
 | Dependency | Version | Required |
 |---|---|:---:|
-| Minecraft | 26.4 | Yes |
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 + | Yes |
 | [Cloth Config API](https://modrinth.com/mod/cloth-config/versions) | 26.4.162 + | Yes |
 | [Mod Menu](https://modrinth.com/mod/modmenu/versions) | 22.0.0-rc.1 + | No |
 
+
 ## Installation
 
-### Download Release
+### Method #1: Download Release
 
 1. Download the latest version from [Modrinth](https://modrinth.com/mod/instamine) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/instamine).
 2. Make sure you have all the required [dependencies](#dependencies).
 3. Place all the `.jar` files in your `mods` directory.
 
-### Build From Source
+### Method #2: Build From Source
 
 The gradle wrapper is already included, however you still need Java 25.
 
@@ -86,9 +86,9 @@ Tool speed, enchantments and effects like Efficiency and Haste still apply as us
 
 ## Configuration
 
-The mod configuration includes the block list, the ore and log toggles, the hardness value and the master switch. All of it can be edited through Mod Menu, or directly in `config/instamine.json` after its generation.
-
 ### Defaults
+
+Every selected block uses the same target value. The default, `1.5`, is the vanilla hardness of stone.
 
 | Block | Vanilla hardness | Instamine hardness |
 |---|---:|---:|
@@ -99,11 +99,9 @@ The mod configuration includes the block list, the ore and log toggles, the hard
 | Ores | 3.0 - 4.5 | 1.5 |
 | Logs, wood & planks | 2.0 | 2.0 (configurable) |
 
-`1.5` is the vanilla hardness of stone, and yes, cobblestone is not instamineable in vanilla. It's also the default target, and every selected block uses the same value.
-
 ### Toggles
 
-Rather than typing blocks separately into the block list, ores and logs each get their own dedicated toggle in the config screen.
+Rather than typing blocks separately into the block list, ores, logs and planks each get their own dedicated toggle.
 
 | Toggle | Spans | Default |
 |---|---|---:|
@@ -111,11 +109,9 @@ Rather than typing blocks separately into the block list, ores and logs each get
 | Logs | All 48 log/stem, wood/hyphae, and stripped variants | Off |
 | Planks | All 13 overworld including bamboo planks and nether variants | Off |
 
-Everything else, individual blocks like `deepslate` or `end stone`, still goes in the block list.
-
 ### JSON File
 
-`config/instamine.json` is created on first launch with these defaults:
+`config/instamine.json` is created on first launch using the structure shown under. It can be modified on servers that does not have access to the config screen.
 
 ```json
 {
@@ -133,14 +129,31 @@ Everything else, individual blocks like `deepslate` or `end stone`, still goes i
 }
 ```
 
-Dedicated servers don't have Mod Menu, so edit the file there.
+## Additionally
 
-## Multiplayer
+### Mining Requirements
 
-- Dedicated servers still need Cloth Config installed.
-- Having the mod client-side only won't let you instamine on servers that don't have the mod installed.
+Instamine does not guarantee instant mining. Mining speed, tool effectiveness, enchantments and status effects still affect mining progress as usual.
 
-Instamine works server-side for all players, technically even without the mod installed on their client. Installing it on the client too is recommended however, mainly so that the mining animation stays visually consistent. 
+### Mod Compatibility
+
+Instamine modifies vanilla mining progress calculations without altering block properties. Modded blocks are supported and can be added to the block list using their registered block identifiers.
+
+### Multiplayer & Servers
+
+Instamine is server-side. Only the server needs it installed. Client installation is still recommended for consistent mining animations.
+
+### Client & Singleplayer
+
+Instamine works flawlessly on Integrated servers (Singleplayer & LAN). Installing it client-side alone has however no effect on external servers.
+
+### Server Configuration
+
+External servers might not be able to see the Mod Menu (I'm not sure). Regardless, you can still edit `config/instamine.json` directly, after its generation.
+
+### Server Dependency
+
+Even though it is not directly used, Cloth Config API is still a requirement for external servers.
 
 ## License
 
