@@ -25,24 +25,19 @@ Versions below are for the latest release:
 
 ## Installation
 
-### Method #1: Download Release
+### Download Release
 
 1. Download the latest version from [Modrinth](https://modrinth.com/mod/instamine) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/instamine).
 2. Make sure you have all the required [dependencies](#dependencies).
 3. Place all the `.jar` files in your `mods` directory.
 
-### Method #2: Build From Source
+### Build From Source
 
-Requirements:
-
-- Java 25
-- Gradle 9.8.2
-
-The wrapper is already included, so you just have to build it.
+The gradle wrapper is already included, however you still need Java 25.
 
 ```bash
 # Windows
-.\gradlew.bat build
+./gradlew.bat build
 
 # macOS / Linux
 ./gradlew build
@@ -57,11 +52,11 @@ Instamine doesn't edit the blocks themselves. It hooks into the game's mining pr
 <br>
 
 ```math
-\textsf{progress per tick} = \frac{\textsf{mining speed}}{\textsf{hardness} \times \mathsf{k}},
+\textit{progress per tick} = \frac{\textit{mining speed}}{\textit{hardness} \times \mathit{k}}
 \qquad
-\mathsf{k} = \begin{cases}
-\mathsf{30} & \textsf{if your tool can harvest the block} \cr
-\mathsf{100} & \textsf{otherwise}
+\mathit{k} = \begin{cases}
+\mathit{30} & \textit{if your tool can harvest the block} \cr
+\mathit{100} & \textit{otherwise}
 \end{cases}
 ```
 
@@ -74,15 +69,15 @@ For example, take deepslate, mined while standing on land with a netherite picka
 <br>
 
 ```math
-\textsf{mining speed} = (\underbrace{\mathsf{9}}_{\textsf{netherite}} + \underbrace{\mathsf{26}}_{\textsf{Efficiency V}}) \times \underbrace{\mathsf{1.4}}_{\textsf{Haste II}} = \mathsf{49}
+\textit{mining speed} = (\underbrace{\mathit{9}}_{\textit{netherite}} + \underbrace{\mathit{26}}_{\textit{Efficiency V}}) \times \underbrace{\mathit{1.4}}_{\textit{Haste II}} = \mathit{49}
 ```
 
 <br>
 
 ```math
-\underbrace{\frac{\mathsf{49}}{\mathsf{3.0 \times 30}} \approx \mathsf{0.54}}_{\textsf{vanilla}}
+\underbrace{\frac{\mathit{49}}{\mathit{3.0 \times 30}} \approx \mathit{0.54}}_{\textit{vanilla}}
 \qquad
-\underbrace{\frac{\mathsf{49}}{\mathsf{1.5 \times 30}} \approx \mathsf{1.09}}_{\textsf{Instamine}}
+\underbrace{\frac{\mathit{49}}{\mathit{1.5 \times 30}} \approx \mathit{1.09}}_{\textit{Instamine}}
 ```
 
 <br>
@@ -102,7 +97,7 @@ The mod configuration includes the block list, the ore and log toggles, the hard
 | Cobblestone | 2.0 | 1.5 |
 | Cobbled deepslate | 3.5 | 1.5 |
 | Ores | 3.0 - 4.5 | 1.5 |
-| Logs, wood & planks | 2.0 | 2.0 (by default) |
+| Logs, wood & planks | 2.0 | 2.0 (configurable) |
 
 `1.5` is the vanilla hardness of stone, and yes, cobblestone is not instamineable in vanilla. It's also the default target, and every selected block uses the same value.
 
@@ -118,7 +113,7 @@ Rather than typing blocks separately into the block list, ores and logs each get
 
 Everything else, individual blocks like `deepslate` or `end stone`, still goes in the block list.
 
-### Config file
+### JSON File
 
 `config/instamine.json` is created on first launch with these defaults:
 
