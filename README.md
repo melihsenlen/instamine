@@ -79,9 +79,26 @@ Tool speed, enchantments and effects like Efficiency and Haste still apply as us
 
 ## Configuration
 
+Settings can be changed in-game through the **Mod Menu** config screen, or by editing `config/instamine.json`. Servers don't have the config screen, so the JSON file is the way to go there.
+
+### Settings
+
+Each option appears under the same name in the config screen and in the JSON file.
+
+| Setting | Default | Description |
+|---|:---:|---|
+| `enabled` | `true` | Master switch. When off, mining is vanilla again, and the other settings are greyed out in the config screen. |
+| `hardness` | `1.5` | The hardness every selected block is mined at. `1.5` is the vanilla hardness of stone. |
+| `blocks` | [see below](#json-file) | Individual blocks to affect, like `deepslate` or `end stone`. |
+| `ores` | `true` | Also affects all 18 stone, deepslate and nether ores. |
+| `logs` | `false` | Also affects all 48 log/stem, wood/hyphae and stripped variants. |
+| `planks` | `false` | Also affects all 13 overworld and nether planks, bamboo included. |
+
+Block names aren't picky. Capitalization, spaces versus underscores and a `minecraft:` prefix are all ignored. Blocks from other mods work too, by name, and names that don't match any block are skipped.
+
 ### Defaults
 
-Every selected block uses the same target value. The default, `1.5`, is the vanilla hardness of stone.
+Every selected block uses the same `hardness` value, `1.5` unless you change it.
 
 | Block | Vanilla hardness | Instamine hardness |
 |---|---:|---:|
@@ -90,21 +107,12 @@ Every selected block uses the same target value. The default, `1.5`, is the vani
 | Cobblestone | 2.0 | 1.5 |
 | Cobbled deepslate | 3.5 | 1.5 |
 | Ores | 3.0 - 4.5 | 1.5 |
-| Logs, wood & planks | 2.0 | 2.0 (configurable) |
 
-### Toggles
-
-Rather than typing blocks separately into the block list, ores, logs and planks each get their own dedicated toggle.
-
-| Toggle | Spans | Default |
-|---|---|---:|
-| Ores | All 18 stone, deepslate and nether variants | On |
-| Logs | All 48 log/stem, wood/hyphae, and stripped variants | Off |
-| Planks | All 13 overworld including bamboo planks and nether variants | Off |
+Logs and planks (vanilla 2.0) aren't touched by default until their toggles are on.
 
 ### JSON File
 
-`config/instamine.json` is created on first launch using the structure shown under. It can be modified on servers that does not have access to the config screen.
+`config/instamine.json` is created on first launch with the structure shown below. It's only read at startup, so restart the game after editing it. If the file can't be read, Instamine logs an error and uses the defaults.
 
 ```json
 {
@@ -121,6 +129,8 @@ Rather than typing blocks separately into the block list, ores, logs and planks 
   "planks": false
 }
 ```
+
+Any value you leave out falls back to its default, and a `hardness` of 0 or below is ignored.
 
 ## License
 
