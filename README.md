@@ -108,7 +108,7 @@ Every selected block uses the same `hardness` value, `1.5` unless you change it.
 | Cobbled deepslate | 3.5 | 1.5 |
 | Ores | 3.0 - 4.5 | 1.5 |
 
-Logs and planks (vanilla 2.0) aren't touched by default until their toggles are on.
+Logs and planks are not touched by default, until their toggles are on.
 
 ### JSON File
 
