@@ -20,7 +20,6 @@ import java.util.Set;
 public class Instamine implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("instamine");
 
-    // Replaced as a whole on every apply(), so the game never reads an incomplete set.
     public static volatile Set<Block> BLOCKS = Set.of();
 
     private static final List<String> ORES = List.of(
@@ -40,32 +39,27 @@ public class Instamine implements ModInitializer {
         "acacia log", "dark oak log", "mangrove log", "cherry log",
         "pale oak log", "poplar log",
 
-        "oak wood", "spruce wood", "birch wood",
-        "jungle wood", "acacia wood", "dark oak wood", "mangrove wood",
-        "cherry wood", "pale oak wood", "poplar wood",
+        "oak wood", "spruce wood", "birch wood", "jungle wood",
+        "acacia wood", "dark oak wood", "mangrove wood", "cherry wood",
+        "pale oak wood", "poplar wood",
 
-        "stripped oak log", "stripped spruce log", "stripped birch log",
-        "stripped jungle log", "stripped acacia log", "stripped dark oak log",
-        "stripped mangrove log", "stripped cherry log", "stripped pale oak log",
-        "stripped poplar log",
+        "stripped oak log", "stripped spruce log", "stripped birch log", "stripped jungle log",
+        "stripped acacia log", "stripped dark oak log", "stripped mangrove log", "stripped cherry log",
+        "stripped pale oak log", "stripped poplar log",
 
-        "stripped oak wood", "stripped spruce wood", "stripped birch wood",
-        "stripped jungle wood", "stripped acacia wood", "stripped dark oak wood",
-        "stripped mangrove wood", "stripped cherry wood", "stripped pale oak wood",
-        "stripped poplar wood",
+        "stripped oak wood", "stripped spruce wood", "stripped birch wood", "stripped jungle wood",
+        "stripped acacia wood", "stripped dark oak wood", "stripped mangrove wood", "stripped cherry wood",
+        "stripped pale oak wood", "stripped poplar wood",
 
-        "crimson stem", "warped stem",
-        "crimson hyphae", "warped hyphae",
-
-        "stripped crimson stem", "stripped warped stem",
-        "stripped crimson hyphae", "stripped warped hyphae"
+        "crimson stem", "warped stem", "crimson hyphae", "warped hyphae",
+        "stripped crimson stem", "stripped warped stem", "stripped crimson hyphae", "stripped warped hyphae"
     );
 
     private static final List<String> PLANKS = List.of(
         "oak planks", "spruce planks", "birch planks", "jungle planks",
         "acacia planks", "dark oak planks", "mangrove planks", "cherry planks",
-        "pale oak planks", "bamboo planks", "poplar planks",
-        "crimson planks", "warped planks"
+        "pale oak planks", "bamboo planks", "poplar planks", "crimson planks",
+        "warped planks"
     );
 
     @Override
@@ -76,7 +70,6 @@ public class Instamine implements ModInitializer {
         LOGGER.info("Instamine loaded");
     }
 
-    // Rebuilds BLOCKS from the current config.
     public static void apply() {
         Map<String, Identifier> ids = ids();
         Set<Block> set = new HashSet<>();
@@ -89,7 +82,6 @@ public class Instamine implements ModInitializer {
         BLOCKS = Set.copyOf(set);
     }
 
-    // Turns typed names into the standard form used in the config, and drops unknown blocks.
     public static List<String> clean(List<String> names) {
         Map<String, Identifier> ids = ids();
         Set<String> clean = new LinkedHashSet<>();
