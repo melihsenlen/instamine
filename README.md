@@ -19,8 +19,8 @@ Versions below are for the latest release of the game:
 | Dependency | Version | Required |
 |---|---|:---:|
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 + | Yes |
-| [Cloth Config API](https://modrinth.com/mod/cloth-config/versions) | 26.4.162 + | Yes |
-| [Mod Menu](https://modrinth.com/mod/modmenu/versions) | 22.0.0-rc.1 + | No |
+| [Cloth Config API](https://modrinth.com/mod/cloth-config/versions) | 26.4.173 + | Yes |
+| [Mod Menu](https://modrinth.com/mod/modmenu/versions) | 22.0.0-rc.2 + | No |
 
 
 ## Installation
@@ -33,7 +33,7 @@ Versions below are for the latest release of the game:
 
 ### Build From Source
 
-The gradle wrapper is already included, however you still need Java 25.
+The gradle wrapper is already included, but you still need Java 25.
 
 ```bash
 # Windows
